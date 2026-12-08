@@ -1,0 +1,736 @@
+<!doctype html><html><head><!--app--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F2F3F0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171B" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hilo"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Madeja Enero 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hermana de Hilo. Portada, imprescindibles, un calendario de mes que se pulsa por días, y listas de lo que está en cartel; el hilo rojo cose las secciones */
+:root{
+  --paper:#F2F3F0; --ink:#1B1D22; --muted:#5D6068; --thread:#C4213A; --rule:#D6D8D2; --panel:#E6E8E2;
+  --c-teatro:#C4213A; --c-musica:#2F5FA8; --c-expo:#A86A12; --c-evento:#2E7D5B; --c-feria:#7A4FA3; --c-free:#1B1D22;
+  --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15171B; --ink:#E9EAE6; --muted:#9A9DA5; --thread:#FF5A6E; --rule:#2C2F35; --panel:#1E2126;
+    --c-teatro:#FF5A6E; --c-musica:#7FA8F0; --c-expo:#E3A54A; --c-evento:#5FC497; --c-feria:#B793E0; --c-free:#E9EAE6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15171B; --ink:#E9EAE6; --muted:#9A9DA5; --thread:#FF5A6E; --rule:#2C2F35; --panel:#1E2126;
+  --c-teatro:#FF5A6E; --c-musica:#7FA8F0; --c-expo:#E3A54A; --c-evento:#5FC497; --c-feria:#B793E0; --c-free:#E9EAE6; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--ink);text-decoration-color:var(--thread);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--thread)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--thread);outline-offset:2px;border-radius:3px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+
+/* Portada */
+.cover{padding-block:44px 28px;border-bottom:1px solid var(--rule);display:grid;gap:14px}
+.masthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.logo{font-family:var(--f-display);font-size:clamp(76px,20vw,150px);line-height:.85;letter-spacing:-.02em;margin:0;font-weight:400}
+.logo .knot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--thread);margin-left:.04em;vertical-align:.05em}
+.month{font-family:var(--f-display);font-style:italic;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0}
+.month b{font-style:normal;font-weight:400;color:var(--thread)}
+.lede{margin:0;max-width:60ch;font-size:18px;line-height:1.6}
+.note{font-size:14px;color:var(--muted);margin:0;max-width:62ch;padding-top:10px;border-top:1px dashed var(--rule)}
+
+/* Secciones cosidas */
+.issue{position:relative;padding-left:28px}
+.issue::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--thread);border-radius:2px}
+section{position:relative;padding-block:36px 8px;scroll-margin-top:12px}
+section::before{content:"";position:absolute;left:-28px;top:42px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--thread);box-sizing:border-box}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6.5vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 18px;font-size:16px;max-width:58ch}
+
+/* Imprescindibles */
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.pick:first-child{padding-top:4px}
+.when{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.2}
+.when b{display:block;white-space:nowrap;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1;color:var(--ink);letter-spacing:0;text-transform:none}
+.pick h3{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.12;margin:0 0 4px;text-wrap:balance}
+.pick p{margin:0;font-size:16px}
+.meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.02em;margin-top:6px!important;line-height:1.45}
+
+/* Filtros */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.d-teatro{background:var(--c-teatro)} .d-musica{background:var(--c-musica)} .d-expo{background:var(--c-expo)} .d-evento{background:var(--c-evento)} .d-feria{background:var(--c-feria)}
+.d-free{background:transparent;border:1.5px solid var(--c-free);box-sizing:border-box}
+
+/* Calendario */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.day{position:relative;min-height:62px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:6px 6px 8px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.day:hover{border-color:var(--muted)}
+.day .n{font-family:var(--f-display);font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+.day .dots{display:flex;flex-wrap:wrap;gap:3px}
+.day.past{opacity:.38;cursor:default}
+.day.empty{border:none;background:none;cursor:default}
+.day[aria-pressed="true"]{border-color:var(--thread);box-shadow:inset 0 0 0 1px var(--thread);background:var(--panel)}
+.day.wknd .n{color:var(--thread)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:460px){ .day{min-height:52px;padding:5px} .day .n{font-size:18px} .cal{gap:3px} .dot{width:7px;height:7px} }
+
+.dayview{margin-top:20px;padding:18px;border-radius:8px;background:var(--panel)}
+.dayview h3{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1;margin:0 0 12px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ev li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.ev li:first-child{border-top:none;padding-top:2px}
+.ev .dot{margin-top:9px}
+.ev .t{font-family:var(--f-display);font-size:21px;line-height:1.15;margin:0}
+.ev .t a{text-decoration-thickness:1px}
+.ev .x{margin:2px 0 0;font-size:15px}
+.ev .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.free{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--c-free);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;color:var(--ink)}
+.free.town{border-style:dashed;text-transform:none;letter-spacing:.02em}
+.sublabel{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.emptymsg{color:var(--muted);font-style:italic;margin:0}
+
+/* En cartel */
+.group + .group{margin-top:28px}
+.group h3{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+
+/* Gratis */
+.freegrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.freegrid li{border:1px solid var(--rule);border-radius:8px;padding:14px 14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.freegrid h4{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.12;margin:0;text-wrap:balance}
+.freegrid p{margin:0;font-size:15px}
+.freegrid .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+@media (max-width:560px){ .freegrid{grid-template-columns:1fr} }
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.hours th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hours td:first-child{font-family:var(--f-display);font-size:19px;min-width:7em}
+.tablewrap{overflow-x:auto;margin-top:22px}
+
+.freehead{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;color:var(--muted)}
+.freehead:first-of-type{margin-top:0}
+.eat{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.eat li{padding:14px 0;border-top:1px solid var(--rule)}
+.eat li:first-child{border-top:none;padding-top:2px}
+.eat h4{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.12;margin:0}
+.eat p{margin:3px 0 0;font-size:15px}
+.eat .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.45}
+.honest{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--thread);background:var(--panel);font-size:15px;border-radius:0 6px 6px 0}
+
+/* Navegación móvil */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--paper)}
+section{scroll-margin-top:130px}
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:var(--paper);margin-top:28px;padding-block:10px 8px;border-bottom:1px solid var(--rule);display:grid;gap:8px}
+.bar-row{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:999px;padding:0 12px;background:var(--panel);color:var(--muted)}
+.search:focus-within{border-color:var(--ink)}
+.search svg{width:18px;height:18px;flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:16px/1.2 var(--f-body);color:var(--ink);padding:10px 0;outline:none}
+.search input::placeholder{color:var(--muted)}
+.mine{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;cursor:pointer}
+.mine svg{width:15px;height:15px;color:var(--thread)}
+.mine b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mine[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mine[aria-pressed="true"] b{color:var(--paper)}
+@media (max-width:420px){ .mine span{display:none} }
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap}
+.sep{flex:none;width:1px;background:var(--rule);margin:4px 2px}
+.chip.toggle[aria-pressed="true"]{background:var(--thread);border-color:var(--thread);color:#fff}
+.chip.toggle[aria-pressed="true"] .d-free{border-color:#fff}
+.results{max-height:62vh;overflow-y:auto;border-top:1px solid var(--rule);padding-top:8px;overscroll-behavior:contain}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px;font-size:15px}
+.rhead b{font-weight:600}
+.close{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);padding:5px 10px;cursor:pointer}
+.dayhead{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.1;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dayhead:first-child{margin-top:0}
+.dayhead span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.group h3 .n{margin-left:auto;color:var(--muted);font-weight:400}
+.showall{display:block;width:100%;margin:6px 0 4px;padding:11px 14px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.showall:hover{background:var(--ink);color:var(--paper)}
+.day.today{box-shadow:inset 0 -3px 0 var(--thread)}
+
+/* Fichas compactas */
+.ev{list-style:none;margin:0;padding:0}
+.ev .it{display:grid;grid-template-columns:10px minmax(0,1fr) 40px;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--rule)}
+.ev .it:first-child{border-top:none}
+.ev .it > .dot{margin-top:9px}
+.head{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;padding:2px 0;color:var(--ink);font:inherit;cursor:pointer}
+.head .t{font-family:var(--f-display);font-size:20px;line-height:1.15}
+.head .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.head[aria-expanded="true"] .t{color:var(--thread)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--c-free);border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:3px;color:var(--ink);line-height:1.6}
+.tag.town{border-style:dashed;text-transform:none;letter-spacing:.02em}
+.more{padding:6px 0 4px}
+.more .x{margin:0 0 4px;font-size:15px;line-height:1.5}
+.more .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:0 0 6px}
+.go{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.star{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--rule);cursor:pointer;border-radius:50%;margin-top:-4px}
+.star svg{width:20px;height:20px;fill:currentColor;stroke:var(--muted);stroke-width:1}
+.star[aria-pressed="true"]{color:var(--thread)}
+.star[aria-pressed="true"] svg{stroke:var(--thread)}
+.ev li.emptymsg{padding:8px 0;list-style:none}
+.dayview .ev .it{border-color:var(--rule)}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule);display:grid;gap:10px;color:var(--muted);font-size:15px}
+footer .label{margin:0}
+.next{margin-top:4px;padding:20px;border-radius:8px;background:var(--panel);color:var(--ink);display:grid;gap:8px}
+.next .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--thread);margin:0}
+.next p{margin:0}
+.next .h{font-family:var(--f-display);font-size:clamp(24px,5.5vw,30px);line-height:1.15}
+@media (max-width:420px){ .issue{padding-left:22px} section::before{left:-22px} .issue::before{left:4px} }
+@media (prefers-reduced-motion:no-preference){ .issue::before{transform-origin:top;animation:draw 1.4s ease-out both} @keyframes draw{from{transform:scaleY(.04)}to{transform:scaleY(1)}} }
+</style>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="masthead"><a class="toquiosco" href="index.html" style="color:inherit;text-decoration:none">← Quiosco</a><span>Un extra de Hilo · Madrid</span><span>Del 1 al 31 de enero de 2027</span></div>
+    <h1 class="logo">Madeja<span class="knot" aria-hidden="true"></span></h1>
+    <p class="month">Enero en Madrid, <b>devanado</b> despacio.</p>
+    <p class="lede">En enero se devana la madeja: se busca la punta del hilo y se enrolla con calma para tejer el año. La punta la ponen los Reyes Magos bajando por la Castellana. Después vienen Sonya Yoncheva como «Fedora» en el Teatro Real, Pedro Casablanc y Juan Valderrama devolviendo a escena a Rafael de León, el espejismo que Damien Jalet estrena en Matadero y las fotografías de Chema Madoz, que convierten los objetos en versos. Tira despacio: este ovillo da para todo el invierno.</p>
+    <p class="note"><b>Actualizada el 7 de diciembre.</b> La agenda se revisa cada lunes con los planes nuevos que se anuncian. Sale con un mes de antelación para que puedas comprar las entradas en cuanto salen a la venta; la programación gratuita de los barrios se irá sumando en las próximas semanas. Cada plan enlaza a su propia página: la del teatro, la sala, el museo o la venta oficial de entradas. Los horarios y precios pueden cambiar: confírmalos en el enlace de cada plan antes de ir.</p>
+  </header>
+
+  <main class="issue">
+
+    <section id="imprescindibles">
+      <p class="label">Si solo haces cinco cosas</p>
+      <h2>Imprescindibles del mes</h2>
+      <ol class="picks" id="picks"></ol>
+    </section>
+
+    <div class="bar" id="bar">
+      <div class="bar-row">
+        <label class="search" for="q">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Buscar plan, sala, barrio…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <button class="mine" id="mineBtn" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" fill="currentColor"/></svg><span>Mis planes</span><b id="mineCount">0</b></button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtros">
+        <button class="chip" type="button" data-t="all" aria-pressed="true">Todo</button>
+        <button class="chip" type="button" data-t="teatro" aria-pressed="false"><span class="dot d-teatro"></span>Teatro y danza</button>
+        <button class="chip" type="button" data-t="musica" aria-pressed="false"><span class="dot d-musica"></span>Música</button>
+        <button class="chip" type="button" data-t="expo" aria-pressed="false"><span class="dot d-expo"></span>Exposiciones</button>
+        <button class="chip" type="button" data-t="evento" aria-pressed="false"><span class="dot d-evento"></span>Eventos</button>
+        <button class="chip" type="button" data-t="feria" aria-pressed="false"><span class="dot d-feria"></span>Ferias</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="chip toggle" type="button" data-g="free" aria-pressed="false"><span class="dot d-free"></span>Gratis</button>
+        <button class="chip toggle" type="button" data-g="town" aria-pressed="false">Fuera de la ciudad</button>
+      </div>
+      <div class="results" id="results" hidden></div>
+    </div>
+
+    <section id="hoy">
+      <p class="label" id="hoyLabel">Para ahora mismo</p>
+      <h2 id="hoyTitle">Hoy y este finde</h2>
+      <div id="hoyBody"></div>
+    </section>
+
+    <section id="calendario">
+      <p class="label">Día a día</p>
+      <h2>Calendario de enero</h2>
+      <p class="sub">Toca un día para ver sus planes. Los filtros de arriba se aplican a todo; lo que está en cartel todo el mes lo tienes más abajo.</p>
+      <div class="cal" id="cal" aria-label="Enero de 2027"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot d-teatro"></i>Teatro y danza</span><span><i class="dot d-musica"></i>Música</span><span><i class="dot d-expo"></i>Exposición que abre</span><span><i class="dot d-evento"></i>Evento</span><span><i class="dot d-feria"></i>Feria o mercado</span><span><i class="dot d-free"></i>Gratis</span>
+      </div>
+      <div class="dayview" id="dayview" aria-live="polite"></div>
+    </section>
+
+    <section id="cartel">
+      <p class="label">Todo el mes</p>
+      <h2>Todos los planes</h2>
+      <p class="sub">Primero, las obras, exposiciones y ferias que puedes ver cualquier día; debajo, cada plan con fecha, ordenado por día. Los filtros y el buscador de arriba también se aplican aquí.</p>
+      <div id="runs"></div>
+    </section>
+
+    <section id="gratis">
+      <p class="label">Sin gastar nada</p>
+      <h2>Planes gratuitos</h2>
+      <p class="sub">Conciertos, danza y teatro en los centros culturales, mercadillos de artesanía, paseos, rutas guiadas, fiestas en la calle y exposiciones de entrada libre. Debajo, las franjas en que los grandes museos abren gratis.</p>
+      <h3 class="freehead">Al aire libre</h3>
+      <ul class="ev" id="freeout"></ul>
+      <h3 class="freehead">Exposiciones, escena, ciencia y más</h3>
+      <ul class="ev" id="freegrid"></ul>
+      <div class="tablewrap">
+        <table class="hours">
+          <thead><tr><th>Museo</th><th>Gratis</th></tr></thead>
+          <tbody>
+            <tr><td>Prado</td><td>Lunes a sábado de 18:00 a 20:00; domingos y festivos de 17:00 a 19:00</td></tr>
+            <tr><td>Reina Sofía</td><td>Lunes y de miércoles a sábado de 19:00 a 21:00; domingos de 12:30 a 14:30. Cierra los martes</td></tr>
+            <tr><td>Thyssen</td><td>Lunes de 12:00 a 16:00 (colección); sábados de 21:00 a 23:00 (exposición de Dalí)</td></tr>
+            <tr><td>Fundación Mapfre</td><td>Lunes</td></tr>
+            <tr><td>Fernán Gómez</td><td>Exposición «Teatro de grandeza», gratis los martes</td></tr>
+            <tr><td>Arqueológico, Romanticismo y Antropología</td><td>Sábados desde las 14:00 y domingos</td></tr>
+            <tr><td>Sorolla</td><td>La casa sigue cerrada por obras; el edificio nuevo, con salas temporales, es gratis por ahora</td></tr>
+            <tr><td>Cerralbo</td><td>Jueves de 17:00 a 20:00 y domingos</td></tr>
+            <tr><td>Ciencias Naturales</td><td>Domingos de 17:00 a 20:00</td></tr>
+            <tr><td>Museo de Historia</td><td>Siempre gratis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="label">La próxima madeja</p>
+    <div class="next">
+      <p class="k">Febrero</p>
+      <p class="h">Fito &amp; Fitipaldis y Kiko Veneno cerrando Inverfest en el Price, Mayte Martín en la Zarzuela, «El círculo de tiza caucasiano» hasta el día 7 en La Abadía y Pussy Riot en el Thyssen desde el 26.</p>
+      <p>Llega el lunes 4 de enero, con tiempo para comprar entradas.</p>
+    </div>
+    <p>Fuentes principales: <a href="https://www.navidadmadrid.com/programa" target="_blank" rel="noopener">programa de Navidad del Ayuntamiento de Madrid</a>; <a href="https://tickets.teatroreal.es/list/events?lang=en" target="_blank" rel="noopener">Teatro Real</a>; <a href="https://www.cdcm.madrid/teatroscanal" target="_blank" rel="noopener">Teatros del Canal</a>; <a href="https://www.teatrofernangomez.es/programacion" target="_blank" rel="noopener">Teatro Fernán Gómez</a>; <a href="https://www.teatroabadia.com/" target="_blank" rel="noopener">Teatro de La Abadía</a>; <a href="https://www.condeduquemadrid.es/" target="_blank" rel="noopener">Condeduque</a>; <a href="https://www.teatrocircoprice.es/ciclos/inverfest-2027" target="_blank" rel="noopener">Inverfest</a>; <a href="https://www.museothyssen.org/exposiciones" target="_blank" rel="noopener">Museo Thyssen</a>; <a href="https://www.centrocentro.org/" target="_blank" rel="noopener">CentroCentro</a>; <a href="https://www.laganzua.net/conciertos/madrid/2027" target="_blank" rel="noopener">La Ganzúa</a>; <a href="https://www.musa.guide/es/discover/madrid/exhibitions/january-2027" target="_blank" rel="noopener">Musa</a>.</p>
+    <p>Para conciertos de salas pequeñas día a día, muchos con entrada libre: <a href="https://madridenvivo.com/agenda-de-conciertos-y-espectaculo/" target="_blank" rel="noopener">Madrid en Vivo</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var NV = "https://www.navidadmadrid.com/evento/";
+  var MN = "https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/";
+  var TRT = "https://tickets.teatroreal.es/selection/event/date?productId=";
+  var LG = "https://www.laganzua.net/conciertos/";
+  var PR = "https://www.teatrocircoprice.es/programacion/";
+  var FG = "https://www.teatrofernangomez.es/actividades/";
+  var CD = "https://www.condeduquemadrid.es/actividades/";
+  var CC = "https://www.centrocentro.org/exposicion/";
+  var TH = "https://www.museothyssen.org/exposiciones/";
+  var AB = "https://www.teatroabadia.com/espectaculo/";
+  var TC = "https://www.cdcm.madrid/teatroscanal/espectaculo/";
+  var AL = "https://corraldealcala.koobin.com/";
+
+  /* d: días concretos; r: [desde, hasta] para lo que está en cartel; open: día en que empieza dentro del mes */
+  var E = [
+    // Ópera, teatro y danza con fecha
+    {c:"teatro",t:"Fedora, con Sonya Yoncheva",x:"La ópera de Giordano en versión de concierto, con Sonya Yoncheva como la princesa Fedora y Daniel Oren a la batuta. Solo dos funciones: conviene comprar ya.",v:"Teatro Real",h:"Jueves 7 a las 19:30; domingo 10 a las 18:00",d:[7,10],u:"https://www.teatroreal.es/en/show/fedora"},
+    {c:"teatro",t:"Simon Boccanegra",x:"Últimas funciones del Verdi de Pierre Audi, con escenografía de Anish Kapoor y Nicola Luisotti en el foso. Ludovic Tézier canta el 3 y el 8; Daniel Luis de Vicente, el 2 y el 9.",v:"Teatro Real",h:"19:30 (domingo 3, a las 18:00)",d:[2,3,8,9],u:"https://www.teatroreal.es/en/show/simon-boccanegra"},
+    {c:"teatro",t:"Compañía Nacional de Danza",x:"La compañía nacional, en el escenario del Teatro Real.",v:"Teatro Real",d:[15,16,17,18],u:TRT+"10229518465356"},
+    {c:"teatro",t:"El Yiyo y Cynthia Cano",x:"Baile flamenco en el salón de baile del teatro.",v:"Teatro Real, Salón de Baile",d:[27,28,29,30],u:TRT+"10229867405901"},
+    {c:"teatro",t:"La vuelta al mundo en 80 vientos",x:"Espectáculo musical para familias en el Real Teatro de Retiro.",v:"Real Teatro de Retiro",d:[16,17,23,24],u:TRT+"10229739691523"},
+    {c:"teatro",t:"Rafael de León, el otro del 27",x:"Estreno absoluto. Pedro Casablanc es el poeta de la copla, con música original y cante de Juan Valderrama. Dirigen Santiago Sánchez y Víctor Lucas.",v:"Teatros del Canal, Sala Roja",h:"Martes a sábado a las 20:00; domingos a las 18:30",p:"Desde 9 €",d:[12,13,14,15,16,17,19,20,21,22,23,24],u:TC+"juan-valderrama-santiago-sanchez-victor-lucas"},
+    {c:"teatro",t:"L'Ombre (La sombra)",x:"Estreno en España de la nueva pieza de Blanca Li, que mezcla danza y realidad mixta.",v:"Teatros del Canal",d:[19,20,21,22,23,24],u:TC+"cie-blanca-li"},
+    {c:"teatro",t:"Mirage, de Damien Jalet",x:"Estreno mundial de Damien Jalet con el Ballet del Gran Teatro de Ginebra, escenografía del japonés Kohei Nawa y música de Thomas Bangalter. Una hora sobre espejismos.",v:"Centro Danza Matadero, Nave 11",h:"20:00",p:"Desde 27 €",d:[21,22,23],u:"https://www.mataderomadrid.org/programacion/damien-jalet-kohei-nawa-ballet-del-gran-teatro-de-ginebra"},
+    {c:"teatro",t:"Belvedere. Una repetición del amor",x:"Creación de Ángela Boix, Francesco Carril y Juan Ollero.",v:"Contemporánea Condeduque",d:[14,15,16,17,19,20,21,22,23,24],u:CD+"angela-boix-francesco-carril-juan-ollero-belvedere"},
+    {c:"teatro",t:"Cartas no escritas",x:"Teatro de David Geselson.",v:"Teatro de La Abadía",d:[8,9,10],u:AB+"cartas-no-escritas/"},
+    {c:"teatro",t:"Casting Lear",x:"Andrea Jiménez vuelve a «El rey Lear».",v:"Teatro de La Abadía",d:[13,14,15,16,17],u:AB+"casting-lear-3/"},
+    {c:"teatro",t:"Soy Jon y estoy muerto",x:"Ciencia y teatro frente a las pseudoterapias.",v:"Contemporánea Condeduque",d:[19],u:CD+"soy-jon-y-estoy-muerto-ciencia-y-teatro-frente-las-pseudoterapias"},
+
+    // Música con fecha (de pago)
+    {c:"musica",t:"Concierto de Año Nuevo",x:"La decimoséptima edición del concierto que abre el año en el Teatro Real.",v:"Teatro Real",h:"20:30",d:[1],u:TRT+"10230370413373"},
+    {c:"musica",t:"Zimmer, Williams y 100 años de cine",x:"Bandas sonoras de cine para empezar el año.",v:"Teatro Real",h:"17:30",d:[1],u:TRT+"10230370413372"},
+    {c:"musica",t:"Banda Sinfónica Municipal: los clásicos de la Navidad",x:"Concierto benéfico de Reyes. Las entradas salen a la venta el 11 de diciembre a las 11:00 en teatroreal.es y en el 900 244 848.",v:"Teatro Real",h:"12:00",p:"10 a 20 € más gastos",d:[5],u:NV+"un-recorrido-por-los-grandes-clasicos-de-la-navidad-con-la-banda-sinfonica-municipal-de-madrid"},
+    {c:"musica",t:"Luar Na Lubre",x:"Folk gallego.",v:"Teatro Cine Capitol",d:[7],u:LG+"luar-na-lubre-madrid-1017838"},
+    {c:"musica",t:"Carolina Durante",x:"La gran noche del grupo madrileño.",v:"Movistar Arena",d:[8],u:LG+"carolina-durante-madrid-1014064"},
+    {c:"musica",t:"WarCry",x:"Heavy metal asturiano.",v:"Movistar Arena",d:[9],u:LG+"warcry-madrid-1014056"},
+    {c:"musica",t:"Tanxugueiras",x:"Pandereta y electrónica gallegas, dentro de Inverfest. Entradas agotadas.",v:"La Riviera",h:"21:00",d:[9],u:LG+"tanxugueiras-madrid-1017983",fest:"Inverfest"},
+    {c:"musica",t:"Diego El Cigala",x:"Flamenco y bolero.",v:"Teatro Cine Capitol",d:[13],u:LG+"diego-el-cigala-madrid-1018491"},
+    {c:"musica",t:"Mon Laferte",x:"La cantante chilena, en su gira por Europa.",v:"Movistar Arena",h:"21:00",p:"Desde 45,30 €",d:[13],u:LG+"mon-laferte-madrid-1016642"},
+    {c:"musica",t:"Martin Kohlstedt",x:"Piano y electrónica del compositor alemán.",v:"Teatro San Pol",d:[15],u:LG+"martin-kohlstedt-madrid-1017248"},
+    {c:"musica",t:"Niña Polaca",x:"Indie pop, dentro de Inverfest.",v:"Movistar Arena",h:"20:30",d:[15],u:LG+"nina-polaca-madrid-1017987",fest:"Inverfest"},
+    {c:"musica",t:"Violeta",x:"Inverfest en el Price.",v:"Teatro Circo Price",h:"20:00",d:[15],u:PR+"violeta-1",fest:"Inverfest"},
+    {c:"musica",t:"Duncan Dhu",x:"El regreso del dúo donostiarra.",v:"Movistar Arena",h:"20:00",d:[16],u:LG+"duncan-dhu-madrid-1017990",fest:"Inverfest"},
+    {c:"musica",t:"PabloPablo",x:"Inverfest en el Price. Entradas agotadas.",v:"Teatro Circo Price",h:"20:00",d:[16],u:PR+"pablopablo",fest:"Inverfest"},
+    {c:"musica",t:"Vera Fauna",x:"Rock andaluz, dentro de Inverfest.",v:"La Riviera",h:"21:00",d:[16],u:LG+"vera-fauna-madrid-1017991",fest:"Inverfest"},
+    {c:"musica",t:"Meritxell Neddermann",x:"Presenta su nuevo disco.",v:"Contemporánea Condeduque",h:"20:00",d:[16],u:CD+"meritxell-neddermann-nuevo-disco"},
+    {c:"musica",t:"Pasión Vega",x:"Copla y canción, dentro de Inverfest.",v:"Teatro Circo Price",h:"19:00",d:[17],u:PR+"pasion-vega-0",fest:"Inverfest"},
+    {c:"musica",t:"Domingos de Cámara III",x:"Música de cámara a mediodía con los músicos del teatro.",v:"Teatro Real",h:"12:00",d:[17],u:TRT+"10229739916048"},
+    {c:"musica",t:"Muse",x:"Gira «The Wow! Signal». Dos noches.",v:"Movistar Arena",d:[19,20],u:LG+"muse-madrid-1017520"},
+    {c:"musica",t:"Yerai Cortés",x:"El guitarrista flamenco, dos noches dentro de Inverfest. Inverfest anuncia además otra fecha el día 20: confírmala al comprar.",v:"Teatro Circo Price",h:"20:00",d:[19,26],u:PR+"yerai-cortes",fest:"Inverfest"},
+    {c:"musica",t:"The Milk Carton Kids",x:"Folk americano a dos voces.",v:"Lula Club",d:[21],u:LG+"the-milk-carton-kids-madrid-1016861"},
+    {c:"musica",t:"Marwán",x:"Canción de autor, dentro de Inverfest.",v:"Teatro Circo Price",h:"20:00",d:[21,29],u:PR+"marwan-2",fest:"Inverfest"},
+    {c:"musica",t:"Guille Galván: «Nadie con ese nombre vive aquí»",x:"El guitarrista de Vetusta Morla, en solitario. El 22 está agotado; quedan entradas para el 21, la fecha añadida.",v:"Contemporánea Condeduque",h:"20:00",d:[21,22],u:CD+"guille-galvan-nadie-con-ese-nombre-vive-aqui"},
+    {c:"musica",t:"Rufus T. Firefly",x:"Psicodelia de Aranjuez, dentro de Inverfest. Entradas agotadas.",v:"Teatro Circo Price",h:"20:00",d:[22],u:PR+"rufus-t-firefly-0",fest:"Inverfest"},
+    {c:"musica",t:"Bullet For My Valentine y Pendulum",x:"Metal y drum and bass en la misma noche.",v:"Palacio Vistalegre",d:[22],u:LG+"bullet-for-my-valentine-pendulum-dark-divine-madrid-1017381"},
+    {c:"musica",t:"Orquesta Nacional de España: Sinfónico 11",x:"Kristiina Poska y la violista Tabea Zimmermann, con obras de Arias, Hindemith y Mendelssohn.",v:"Auditorio Nacional de Música",d:[22,23,24],u:"https://ocne.inaem.gob.es/programacion/sinfonico-11"},
+    {c:"musica",t:"Carlos Núñez",x:"La gaita gallega, dentro de Inverfest.",v:"Teatro Circo Price",h:"20:00",d:[23],u:PR+"carlos-nunez-8",fest:"Inverfest"},
+    {c:"musica",t:"Ermonela Jaho",x:"Recital de la soprano albanesa en el ciclo Voces.",v:"Teatro Real",h:"19:30",d:[23],u:TRT+"10229523169936"},
+    {c:"musica",t:"Barry B",x:"Rap madrileño, dentro de Inverfest.",v:"Movistar Arena",h:"20:30",d:[23],u:LG+"barry-b-madrid-1017996",fest:"Inverfest"},
+    {c:"musica",t:"Renaldo & Clara: «L'encant»",x:"Pop catalán.",v:"Contemporánea Condeduque",h:"20:00",d:[23],u:CD+"renaldo-clara-lencant"},
+    {c:"musica",t:"Los Enemigos",x:"Dos noches del rock de Josele Santiago, dentro de Inverfest. El 23 está agotado; quedan entradas para el 24.",v:"La Riviera",h:"El 23 a las 21:00; el 24 a las 20:00",d:[23,24],u:LG+"los-enemigos-madrid-1015774",fest:"Inverfest"},
+    {c:"musica",t:"Las Minas Tour",x:"El Festival Internacional del Cante de las Minas, de gira en el Teatro Real.",v:"Teatro Real",h:"19:30",d:[24],u:TRT+"10230386589042"},
+    {c:"musica",t:"Tini",x:"Pop argentino. Dos noches.",v:"Movistar Arena",d:[26,27],u:LG+"tini-madrid-1015283"},
+    {c:"musica",t:"Luis Fercán",x:"Inverfest en el Price.",v:"Teatro Circo Price",h:"20:00",d:[27],u:PR+"luis-fercan",fest:"Inverfest"},
+    {c:"musica",t:"Santiago Auserón",x:"El fundador de Radio Futura, dentro de Inverfest.",v:"Teatro Circo Price",h:"20:00",d:[28],u:PR+"santiago-auseron",fest:"Inverfest"},
+    {c:"musica",t:"Editors",x:"Post-punk británico.",v:"La Riviera",d:[29],u:LG+"editors-madrid-1015938"},
+    {c:"musica",t:"Jorge Pardo",x:"Flauta y saxo del jazz flamenco.",v:"Teatro Albéniz",h:"20:00",d:[29],u:LG+"jorge-pardo-madrid-1018077"},
+    {c:"musica",t:"Maria Rodés: «Lo que me pasa»",x:"Canción de autor.",v:"Contemporánea Condeduque",h:"20:00",d:[29],u:CD+"maria-rodes-lo-que-me-pasa"},
+    {c:"musica",t:"Fito & Fitipaldis",x:"Inverfest en el Price; repite el 2 y el 3 de febrero. Las dos noches de enero están agotadas.",v:"Teatro Circo Price",h:"El 30 a las 19:30; el 31 a las 19:00",d:[30,31],u:PR+"fito-fitipaldis-0",fest:"Inverfest"},
+    {c:"musica",t:"Janus Lester: «Popera»",x:"Pop y ópera.",v:"Contemporánea Condeduque",h:"20:00",d:[30],u:CD+"janus-lester"},
+
+    // Reyes y Navidad (gratis)
+    {c:"evento",free:1,out:1,t:"Cabalgata de Reyes",x:"Los Reyes Magos recorren la Castellana y Recoletos hasta Cibeles. Con lengua de signos, audiodescripción, subtítulos y bucle magnético.",v:"De la plaza de San Juan de la Cruz a la plaza de Cibeles",h:"18:00",d:[5],u:NV+"cabalgata-de-reyes"},
+    {c:"evento",free:1,out:1,t:"Cabalgatas de barrio (día 4)",x:"Carabanchel, Ciudad Lineal, Moratalaz y Villa de Vallecas a las 17:30; Tetuán a las 18:00, de Cuatro Caminos a Bravo Murillo; Usera, de 17:00 a 20:00 desde el Centro Cultural San Fermín.",v:"Seis distritos",d:[4],u:NV+"tetuan"},
+    {c:"evento",free:1,out:1,t:"Cabalgatas de barrio (día 5)",x:"Latina a las 17:00 desde el paseo de Extremadura; Villaverde a las 17:30 desde la plaza Metales-Berrocal; Barajas a las 18:00 desde el parque Juan Carlos I.",v:"Latina, Villaverde y Barajas",d:[5],u:NV+"latina"},
+    {c:"musica",free:1,out:1,t:"Conciertos en la Plaza Matadero",x:"2: «Arigato. Cuento que te canto» (13:30) y Blueperro (18:30). 3: Gata Brass Band, versión familiar (13:30) y con beatbox (18:30). 4: Nacho Álvaro, especial Reyes Magos (13:30), y Arena Jaara (18:30).",v:"Escenario Plaza Matadero",d:[2,3,4],u:MN+"gata-brass-band",fest:"Madrid, Navidad de Encuentro"},
+    {c:"teatro",free:1,out:1,t:"Teatro de autómatas",x:"Últimos días de los autómatas, el carrusel y «Puck y su troupe» en la plaza de Matadero.",v:"Plaza Matadero",h:"12:00 a 14:00 y 16:00 a 20:00",d:[1,2,3,4],u:MN+"teatro-de-automatas",fest:"Madrid, Navidad de Encuentro"},
+    {c:"musica",free:1,out:1,t:"Conciertos en la plaza de los Carros",x:"3: Swing Machine Orchestra (13:30) y Carmy Love & PM Warson (19:30). 4: Combo Paradiso (19:30).",v:"Plaza de los Carros (La Latina)",d:[3,4],u:NV+"swing-machine-orchestra"},
+    {c:"evento",run:1,free:1,t:"Belenes de Madrid",x:"El de la Real Casa de Correos hasta el 6; el del Ayuntamiento en CentroCentro hasta el 5; el del Museo de San Isidro hasta el 17; y el del Museo de Historia hasta el 2 de febrero.",v:"Puerta del Sol, CentroCentro, Museo de San Isidro y Museo de Historia",r:"Hasta el 6, el 17 o el 2 de febrero, según el belén",h:"Sol: el 1 cerrado; del 2 al 4 de 10:00 a 22:00; el 5 de 10:00 a 18:00; el 6 de 15:00 a 22:00",u:NV+"belen-de-la-comunidad-de-madrid"},
+
+    // Ferias, fiestas y paseos
+    {c:"feria",free:1,out:1,t:"Mercado de las Ranas",x:"Artesanía, cerámica, bisutería, moda y antigüedades en las calles y tiendas del Barrio de las Letras. Se celebra el primer y el tercer sábado; la edición del día 2 está por confirmar.",v:"Calle de las Huertas y alrededores",d:[16],u:"https://www.madridcitytourism.com/agenda/mercado-ranas-barrio-letras"},
+    {c:"evento",free:1,out:1,t:"Fiestas de San Antón",x:"Bendición de animales y los tradicionales panecillos del santo ante la iglesia de San Antón. El programa completo se publica en enero.",v:"Iglesia de San Antón, calle de Hortaleza, 63",d:[17],u:"https://www.madridcitytourism.com/agenda/fiestas-san-anton-madrid"},
+    {c:"evento",run:1,free:1,out:1,t:"Canal Plaza",x:"Actividades de entrada libre en la plaza de los Teatros del Canal.",v:"Teatros del Canal, plaza exterior",r:"Todo el mes",u:TC+"canal-plaza"},
+    {c:"evento",run:1,free:1,out:1,t:"Mirador de la Cornisa",x:"Una terraza junto al Palacio Real con vistas al Campo del Moro y la Casa de Campo. Buen sitio para ver atardecer.",v:"Plaza de la Armería",r:"Todos los días, de 10:00 a 20:00",u:"https://www.madridcitytourism.com/puntos-de-interes/mirador-cornisa-palacio-real"},
+    {c:"evento",run:1,free:1,out:1,t:"Cambio de guardia del Palacio Real",x:"El relevo de los centinelas a las puertas del palacio. En enero no hay Relevo Solemne.",v:"Palacio Real (entrada por la Puerta del Príncipe)",r:"Miércoles y sábados, de 11:00 a 14:00",u:"https://www.madridcitytourism.com/agenda/relevo-solemne-cambio-guardia-palacio-real"},
+    {c:"evento",run:1,free:1,t:"Visitas guiadas de CentroCentro",x:"Recorridos por las exposiciones del Palacio de Cibeles. El 20 a las 18:30, «Me das tus manos» con la artista Elena Jiménez y la comisaria María Ortega. Reserva en el 914 800 008 o en info@centrocentro.org.",v:"CentroCentro, Palacio de Cibeles",r:"Todo el mes",u:"https://www.centrocentro.org/programa-publico/visitas-guiadas-las-exposiciones-1"},
+
+    // Fuera de la ciudad
+    {c:"evento",run:1,free:1,out:1,town:"Montejo de la Sierra",t:"Hayedo de Montejo",x:"El hayedo Patrimonio de la Humanidad en invierno, con visita guiada gratuita. Los pases se sortean: del 1 al 5 de enero se piden los de la segunda quincena y del 16 al 20, los de la primera de febrero.",v:"Centro de educación ambiental Hayedo de Montejo",r:"Fines de semana y festivos con pase",u:"https://www.comunidad.madrid/node/6065"},
+    {c:"teatro",town:"San Lorenzo de El Escorial",t:"MADferia 2027",x:"La feria de artes escénicas de Madrid: 19 propuestas de teatro, danza y circo elegidas entre casi mil. Pensada para programadores, pero vende entradas al público.",v:"Teatro Auditorio y Real Coliseo Carlos III",d:[25,26,27,28,29],u:"https://madferia.com/"},
+    {c:"teatro",town:"Alcalá de Henares",t:"Taxidermia de una alondra",x:"Teatro en el corral de comedias más antiguo de Europa. El sábado se puede añadir una visita guiada a las 18:30 por 2,50 €.",v:"Corral de Comedias",d:[8,9],u:AL},
+    {c:"teatro",town:"Alcalá de Henares",t:"Beethoven",x:"Escena y música en el Corral de Comedias.",v:"Corral de Comedias",d:[15,16],u:AL},
+    {c:"teatro",town:"Alcalá de Henares",t:"Historia de amor (Últimos capítulos)",x:"Teatro en el Corral de Comedias.",v:"Corral de Comedias",d:[22,23],u:AL},
+    {c:"musica",town:"Alcalá de Henares",t:"27: canto y palabra",x:"Poemas y canciones de la Generación del 27.",v:"Corral de Comedias",h:"18:00",d:[24],u:AL},
+    {c:"teatro",town:"Alcalá de Henares",t:"Descubriendo, que es gerundio",x:"Teatro familiar en el Corral de Comedias.",v:"Corral de Comedias",d:[2,3],u:AL},
+
+    // En cartel: teatro, circo y musicales
+    {c:"teatro",run:1,t:"Cibeles, el ritual",x:"Últimas funciones del Ballet Español de la Comunidad de Madrid.",v:"Teatros del Canal, Sala Roja",r:"Hasta el 3 de enero",p:"Desde 9 €",u:TC+"cibeles-ritual"},
+    {c:"teatro",run:1,t:"Circo Price en Navidad: Circo Raluy Legacy",x:"La Navidad del Price, con la familia circense más clásica de España.",v:"Teatro Circo Price",r:"Hasta el 6 de enero",u:PR+"circo-price-en-navidad-3"},
+    {c:"teatro",run:1,t:"Crónica del rey pasmado",x:"Versión y dirección de Cándido Pazó sobre la novela de Torrente Ballester.",v:"Teatro Fernán Gómez, Sala Guirau",r:"Hasta el 10 de enero",u:FG+"cronica-del-rey-pasmado"},
+    {c:"teatro",run:1,t:"La señorita Julia",x:"Strindberg en versión y dirección de Pilar Valenciano.",v:"Teatro Fernán Gómez, Sala Jardiel Poncela",r:"Hasta el 10 de enero",u:FG+"la-senorita-julia-0"},
+    {c:"teatro",run:1,open:15,t:"El sueño de un poeta. Miguel Hernández",x:"Teatro sobre el poeta de Orihuela.",v:"Teatro Fernán Gómez, Sala Jardiel Poncela",r:"Del 15 de enero al 14 de febrero",u:FG+"el-sueno-de-un-poeta-miguel-hernandez"},
+    {c:"teatro",run:1,open:28,t:"Roque Six",x:"Estreno en la sala grande del Fernán Gómez.",v:"Teatro Fernán Gómez, Sala Guirau",r:"Del 28 de enero al 7 de marzo",u:FG+"roque-six"},
+    {c:"teatro",run:1,open:7,t:"Amor de don Perlimplín con Belisa en su jardín",x:"Lorca en la sala pequeña del Español.",v:"Teatro Español, Sala Margarita Xirgu",r:"Del 7 de enero al 14 de febrero",u:"https://www.teatroespanol.es/amor-de-don-perlimplin-con-belisa-en-su-jardin"},
+    {c:"teatro",run:1,open:14,t:"El círculo de tiza caucasiano",x:"Brecht dirigido por Beatriz Argüello.",v:"Teatro de La Abadía",r:"Del 14 de enero al 7 de febrero",u:AB+"el-circulo-de-tiza-caucasiano/"},
+    {c:"teatro",run:1,t:"Largo viaje hacia la noche",x:"Últimos días del clásico de Eugene O'Neill.",v:"Teatro de La Abadía",r:"Hasta el 3 de enero",u:AB+"largo-viaje-hacia-la-noche-2/"},
+    {c:"teatro",run:1,t:"Flor de greguerías",x:"Ramón Gómez de la Serna en escena.",v:"Teatro de La Abadía",r:"Hasta el 3 de enero",u:AB+"flor-de-greguerias/"},
+
+    // En cartel: exposiciones de pago
+    {c:"expo",run:1,t:"Mariana de Austria",x:"La primera exposición del Prado dedicada a una reina mecenas, con un centenar de obras.",v:"Museo del Prado, edificio Jerónimos",r:"Hasta el 28 de marzo",p:"Entrada del museo (franjas gratis)",u:"https://www.madridcitytourism.com/agenda/mariana-austria-museo-prado"},
+    {c:"expo",run:1,t:"Rilke y el arte español",x:"El viaje del poeta por España en 1912 y su fascinación por el Greco, Goya y Velázquez.",v:"Museo del Prado, edificio Jerónimos",r:"Hasta el 7 de marzo",p:"15 € (franjas gratis)",u:"https://www.madridcitytourism.com/agenda/rilke-arte-espanol-museo-prado"},
+    {c:"expo",run:1,t:"La Menesunda según Marta Minujín",x:"La mítica instalación transitable de 1965, un recorrido por habitaciones que desorientan los sentidos.",v:"Museo Reina Sofía",r:"Hasta el 8 de marzo",p:"Entrada del museo (franjas gratis)",u:"https://www.museoreinasofia.es/exposicion/la-menesunda-segun-marta-minujin"},
+    {c:"expo",run:1,t:"Miguel Ángel Rojas. La noche",x:"Cinco décadas del gran artista colombiano.",v:"Museo Reina Sofía, edificio Sabatini",r:"Hasta el 15 de marzo",p:"12 € (franjas gratis)",u:"https://www.museoreinasofia.es/exposicion/miguel-angel-rojas"},
+    {c:"expo",run:1,t:"Kenny Scharf",x:"El pionero del arte urbano del East Village neoyorquino.",v:"Museo Thyssen-Bornemisza",r:"Hasta el 17 de enero",u:TH+"kenny-scharf"},
+    {c:"expo",run:1,t:"Seba Calfuqueo. Cautín",x:"Primera individual en Europa del artista mapuche: cerámica, vídeo y bordado.",v:"Museo Thyssen-Bornemisza",r:"Hasta el 17 de enero",u:TH+"seba-calfuqueo-cautin"},
+    {c:"expo",run:1,t:"Mauritshuis y Thyssen: obras maestras de La Haya",x:"Últimos días del intercambio de obras entre los dos museos, con la «Vista de Delft» de Vermeer.",v:"Museo Thyssen-Bornemisza",r:"Hasta el 10 de enero",u:TH+"thyssen-bornemisza-mauritshuis"},
+    {c:"expo",run:1,t:"El universo freudiano de Dalí",x:"Dalí y el psicoanálisis.",v:"Museo Thyssen-Bornemisza",r:"Hasta el 24 de enero",p:"14 € (sábados de 21:00 a 23:00, gratis)",u:TH+"universo-freudiano-dali"},
+    {c:"expo",run:1,t:"Teatro de grandeza",x:"Más de 180 obras sobre el arte, la arquitectura y la ciudad en el Madrid barroco. Gratis los martes.",v:"Fernán Gómez. Centro Cultural de la Villa",r:"Hasta el 17 de enero",u:FG+"teatro-de-grandeza-arte-arquitectura-y-ciudad-en-el-madrid-barroco"},
+    {c:"expo",run:1,t:"Interior Berlanga",x:"El archivo personal del cineasta, con un plató donde probar a rodar un plano secuencia.",v:"CaixaForum Madrid",r:"Hasta el 23 de mayo",p:"6 €",u:"https://caixaforum.org/es/madrid/p/interior-berlanga-madrid"},
+
+    // En cartel: exposiciones gratis
+    {c:"expo",run:1,free:1,t:"Chema Madoz. Manual de un distraído",x:"Casi un centenar de fotografías, muchas inéditas, del poeta de los objetos.",v:"Sala Canal de Isabel II",r:"Hasta el 21 de febrero",u:"https://www.madridcitytourism.com/agenda/manual-distraido-chema-madoz-sala-canal-isabel-ii-comunidad-madrid"},
+    {c:"expo",run:1,free:1,t:"La transición estética. España, 1960-2020",x:"Sesenta años de arte moderno y contemporáneo en España.",v:"Fundación Juan March",r:"Hasta el 10 de enero",u:"https://www.madridcitytourism.com/agenda/transicion-estetica-espana-1960-2020-fundacion-juan-march"},
+    {c:"expo",run:1,free:1,t:"Cruz Novillo",x:"Retrospectiva del diseñador de logotipos que forman parte de la vida diaria.",v:"CentroCentro",r:"Hasta el 24 de enero",u:CC+"cruz-novillo"},
+    {c:"expo",run:1,free:1,t:"Juana González. Indómita pintura",x:"Pintura de gran formato.",v:"CentroCentro",r:"Hasta el 18 de abril",u:CC+"juana-gonzalez"},
+    {c:"expo",run:1,free:1,t:"Teresa Moro",x:"Los estudios de artistas madrileños, vistos por la pintora.",v:"CentroCentro",r:"Hasta el 18 de abril",u:CC+"teresa-moro"},
+    {c:"expo",run:1,free:1,t:"El instante es semilla viva",x:"Ocho artistas madrileños miran el presente.",v:"CentroCentro",r:"Hasta el 18 de abril",u:CC+"el-instante-es-semilla-viva"},
+    {c:"expo",run:1,free:1,t:"Elena Jiménez. Me das tus manos",x:"Un archivo creciente de moldes de las manos de mujeres creadoras.",v:"CentroCentro",r:"Hasta el 18 de abril",u:CC+"elena-jimenez"},
+    {c:"expo",run:1,free:1,t:"Laura Lio",x:"Exposición en CentroCentro.",v:"CentroCentro",r:"Hasta el 28 de marzo",u:CC+"laura-lio"},
+    {c:"expo",run:1,free:1,t:"Fernando Sánchez Castillo. La perla peregrina",x:"Más de 200 obras que desmontan monumentos y símbolos del poder.",v:"Palacio de Velázquez (Retiro)",r:"Hasta el 8 de marzo",u:"https://museoreinasofia.es/en/exhibition/fernando-sanchez-castillo"},
+    {c:"expo",run:1,free:1,t:"Las frecuencias altas, de Juan López",x:"Escultura, sonido e imagen bajo los arcos de la Sala de Bóvedas, con talleres para todos.",v:"Contemporánea Condeduque, Sala de Bóvedas",r:"Hasta el 31 de enero",u:CD+"juan-lopez-las-frecuencias-altas"},
+    {c:"expo",run:1,free:1,t:"Bailad, bailad, malditos, de Carlos Aires",x:"Una pista de baile fantasmal con una veintena de pantallas en la antigua cámara frigorífica.",v:"Matadero Madrid, Nave 0",r:"Hasta el 24 de enero",u:"https://www.madridcitytourism.com/agenda/bailad-bailad-malditos-carlos-aires-nave-0-matadero-madrid"},
+    {c:"expo",run:1,free:1,t:"Anupama Kundoo. Construyendo conocimiento",x:"Dibujos, maquetas y una parte a escala real de la casa de la arquitecta en Auroville.",v:"Museo ICO",r:"Hasta el 24 de enero",u:"https://www.madridcitytourism.com/agenda/anupama-kundoo-construyendo-conocimiento-museo-ico"},
+    {c:"expo",run:1,free:1,t:"El plano flexible",x:"La colección de textiles del Banco de España, del siglo XVII al XXI.",v:"Sala de exposiciones del Banco de España",r:"Hasta el 28 de marzo",u:"https://www.madridcitytourism.com/agenda/plano-flexible-sala-exposiciones-banco-espana"},
+    {c:"expo",run:1,free:1,t:"Camões: vida, obra y pervivencia",x:"El poeta portugués y las primeras traducciones al español.",v:"Biblioteca Nacional",r:"Hasta el 14 de febrero",u:"https://www.bne.es/es/agenda/camoes-vida-obra-pervivencia-cultura-hispanica"},
+    {c:"expo",run:1,free:1,t:"Fue de día, fue de tarde, fue fantástico",x:"Cincuenta y seis obras de 46 artistas de la colección Coppel.",v:"Fundación Casa de México en España",r:"Hasta el 24 de enero",u:"https://www.casademexico.es/exposicion/fue-de-dia-fue-de-tarde-fue-fantastico/"},
+
+    // Añadidos el 7 de diciembre
+    {c:"expo",run:1,free:1,t:"Palacio del Capricho",x:"El palacio de los duques de Osuna abre al público por primera vez, con más de 300 piezas y dos obras de Goya. Los fines de semana se entra sin reserva, según el aforo; de martes a viernes no festivos hay que reservar.",v:"Paseo de la Alameda de Osuna, 25 (Barajas)",r:"De martes a domingo, de 10:00 a 20:00",u:"https://diario.madrid.es/blog/2026/12/03/palacio-del-capricho-entradas-visitas/"},
+    {c:"expo",run:1,free:1,t:"Miki Leal. La corriente del confort",x:"Más de 120 obras de veinte años de pintura, cerámica y mobiliario, en una sala transformada en la casa de «Mi tío», la película de Tati.",v:"Sala Alcalá 31",r:"Hasta el 10 de enero",h:"Martes a sábado de 11:00 a 20:30; domingos de 11:00 a 14:00. Cierra el 24, 25 y 31 de diciembre y el 1 y 6 de enero",u:"https://www.comunidad.madrid/actividades/2026/exposicion-miki-leal"},
+    {c:"expo",run:1,free:1,t:"Instante, tan claro. Ecos del 27 en el arte último",x:"Diez artistas jóvenes dialogan con Lorca, Cernuda, María Zambrano y Buñuel en el centenario de la Generación del 27.",v:"Sala de Arte Joven, avenida de América, 13",r:"Hasta el 7 de marzo",h:"Martes a sábado de 11:00 a 14:00 y de 17:00 a 20:30; domingos de 11:00 a 14:00",u:"https://www.comunidad.madrid/actividades/2026/exposicion-instante-tan-claro"},
+    {c:"expo",run:1,free:1,t:"Colecciones Masaveu. Arte textil",x:"Unas 80 piezas tejidas del siglo XV a hoy: alfombras, bordados y tapices históricos junto a Sheila Hicks, Abakanowicz, Miró y Calder. Pura madeja. Gratis con pase horario, que se reserva desde 15 días antes.",v:"Fundación María Cristina Masaveu Peterson, calle de Alcalá Galiano, 6",r:"Hasta el 18 de julio",u:"https://www.fundacioncristinamasaveu.com/portfolio/colecciones-masaveu-arte-textil/"},
+    {c:"expo",run:1,free:1,t:"El infierno de Dante. Doré y Rauschenberg",x:"Dos maneras de bajar al infierno: los grabados de Doré y los dibujos de Rauschenberg.",v:"Fundación Canal",r:"Hasta el 5 de enero",h:"Laborables y festivos de 11:00 a 20:00; miércoles, hasta las 15:00",u:"https://www.fundacioncanal.com/exposiciones/el-infierno-de-dante-dore-y-rauschenberg/"},
+    {c:"expo",run:1,free:1,t:"Juguetes para entender el mundo",x:"Un siglo de juguetes científicos españoles, de 1880 a 1980, y una sección dedicada a 14 científicas.",v:"Centro Cultural Conde Duque, Sala 1",r:"Hasta el 4 de abril",h:"Martes a sábado de 10:00 a 14:00 y de 17:30 a 21:00; domingos y festivos de 10:30 a 14:00",u:"https://diario.madrid.es/blog/notas-de-prensa/conde-duque-invita-a-descubrir-100-anos-de-historia-del-juguete-cientifico/"},
+    {c:"expo",run:1,free:1,t:"Tesoros de la Colección Basanta-Martín",x:"Belenes de una de las grandes colecciones privadas.",v:"Centro Cultural Daoíz y Velarde",r:"Hasta el 5 de enero",h:"Martes a domingo de 11:00 a 19:00",u:"https://www.navidadmadrid.com/evento/tesoros-de-la-coleccion-basanta-martin"},
+    {c:"expo",run:1,free:1,town:"Móstoles",t:"Nadia Barkate y Fátima Moreno. El listado",x:"Dos dibujantes leen a su manera la colección del museo.",v:"Museo CA2M",r:"Hasta el 10 de enero",h:"Martes a domingo de 11:00 a 21:00",u:"https://ca2m.org/exposiciones/nadia-barkate-y-fatima-moreno-el-listado"},
+    {c:"expo",run:1,free:1,town:"Alcalá de Henares",t:"Inclinado de mi estrella",x:"La astronomía en tiempos de Cervantes, en la casa donde nació.",v:"Museo Casa Natal de Cervantes",r:"Hasta el 7 de marzo",u:"https://www.visitmadrid.es/agenda/inclinado-mi-estrella-astronomia-epoca-cervantes"},
+    {c:"teatro",run:1,free:1,town:"San Lorenzo de El Escorial",t:"Visita teatralizada al Real Coliseo Carlos III",x:"Una hora con actores por el teatro de corte del siglo XVIII. Gratis con reserva en teatro.coliseocarlos3@madrid.org; la fecha depende de la disponibilidad de la sala.",v:"Real Coliseo Carlos III",r:"Martes y jueves a las 12:00",u:"https://www.visitmadrid.es/agenda/visita-teatralizada-gratuita-real-coliseo-carlos-iii"},
+    {c:"evento",run:1,free:1,out:1,t:"Pista de hielo gratuita de Puente de Vallecas",x:"Patinar sin pagar, con caseta de lectura y actividades infantiles. Hay que llevar guantes. El 3 de enero a las 13:00, actividad infantil en la caseta de lectura.",v:"Avenida de Entrevías, junto a Cercanías",r:"Hasta el 6 de enero",h:"De 10:00 a 14:00 y de 16:00 a 22:00",u:"https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Puente-de-Vallecas/Pista-de-hielo-y-caseta-de-lectura/?vgnextfmt=default&vgnextoid=a69ea27b68281a10VgnVCM200000f921e388RCRD&vgnextchannel=3970ca5d5fb96010VgnVCM100000dc0ca8c0RCRD"},
+    {c:"evento",run:1,free:1,out:1,t:"Cortylandia Express",x:"El espectáculo musical de la fachada, con pases de 11 minutos.",v:"El Corte Inglés de Preciados",r:"Hasta el 5 de enero",h:"Del 2 al 4, a las 12:00, 13:00, 14:00, 17:00, 18:00, 19:00, 20:00 y 21:00; el 5, cada hora de 12:00 a 17:00; el 1, cerrado",u:"https://www.navidadmadrid.com/evento/cortylandia-express"},
+    {c:"feria",run:1,free:1,out:1,town:"Chinchón",t:"Navidad en Chinchón",x:"Mercado en la Plaza Mayor los fines de semana y festivos. El 2 de 20:00 a 21:00, videomapping de los Reyes Magos en la iglesia; el 5 a las 10:00, chocolate con roscón, y a las 18:15, cabalgata.",v:"Plaza Mayor",r:"Hasta el 5 de enero",u:"https://www.visitmadrid.es/agenda/navidad-chinchon-0"},
+    {c:"expo",run:1,t:"Prerrafaelismo. Itinerarios femeninos, 1850-1914",x:"Las artistas del prerrafaelismo.",v:"Fundación Mapfre, Sala Recoletos",r:"Hasta el 10 de enero",p:"Lunes, gratis",u:"https://www.fundacionmapfre.org/arte-y-cultura/exposiciones/sala-recoletos/prerrafaelismo-itinerarios-femeninos/"},
+    {c:"expo",run:1,t:"Minor White",x:"Retrospectiva del fotógrafo estadounidense.",v:"Fundación Mapfre, Sala Recoletos",r:"Hasta el 10 de enero",p:"Lunes, gratis",u:"https://www.fundacionmapfre.org/arte-y-cultura/exposiciones/sala-recoletos/exposicion-minor-white-madrid/"},
+    {c:"teatro",run:1,t:"La Punzión",x:"Una activista de Lavapiés ve cómo su vida se tambalea la víspera de una acción política. De Esther F. Carrodeguas, dirigida por Beatriz Jaén.",v:"Teatro Valle-Inclán, Sala Grande",r:"Hasta el 10 de enero, de martes a domingo",h:"20:00",u:"https://dramatico.inaem.gob.es/evento/la-punzion/"},
+    {c:"musica",free:1,t:"Los Distritos cantan",x:"2: Coral Génesis, de Usera. 3: Orfeón de Vicálvaro San Gregorio Magno. Entrada gratis que se descarga desde el 10 de diciembre a las 12:00.",v:"CentroCentro, Auditorio",h:"18:00",d:[2,3],u:"https://www.navidadmadrid.com/evento/los-distritos-cantan"},
+    {c:"teatro",free:1,out:1,t:"Teatro de Títeres de El Retiro",x:"2: «CircOland» (12:30) e «Imaginando las cuatro estaciones» (18:00). 3: «Rojo» (12:30) y «Un rayo de luz» (18:00). 4: «El mejor regalo de los Reyes Magos» (12:30). Entrada gratis con descarga previa.",v:"Parque de El Retiro",h:"12:30; el 2 y el 3, también a las 18:00",d:[2,3,4],u:"https://teatrotiteresretiro.es/programacion/"},
+    {c:"teatro",free:1,t:"Títeres en la Nave Una",x:"2: «Soliluna». 3: «Bee! (El rebaño)». Acceso libre hasta completar aforo.",v:"Matadero Madrid, Nave Una",h:"17:00",d:[2,3],u:"https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/nave-una-ludoteca/soliluna",fest:"Madrid, Navidad de Encuentro"},
+    {c:"evento",free:1,t:"Eco-artesanos de Oriente",x:"Taller para fabricar regalos a los Reyes Magos. De 6 a 12 años; los pases se recogen el mismo día en la caseta de Legazpi, desde las 11:00 y desde las 16:00.",v:"Matadero Madrid, Terrario",h:"11:30, 16:30 y 18:30",d:[3,4],u:"https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/terrario/eco-artesanos-de-oriente-regalos-para-los-reyes-magos",fest:"Madrid, Navidad de Encuentro"},
+    {c:"evento",free:1,t:"El tesoro escondido",x:"Animación a la lectura con el Festival Eñe. De 7 a 11 años, con pase que se recoge el mismo día.",v:"Matadero Madrid, Nave Una",h:"11:30 a 14:00",d:[2,3],u:"https://www.navidadmadrid.com/evento/madrid-navidad-de-encuentro/nave-una-ludoteca/el-tesoro-escondido",fest:"Madrid, Navidad de Encuentro"},
+    {c:"feria",free:1,out:1,town:"Collado Villalba",t:"El Mercado de los Caprichos",x:"Mercado al aire libre el primer domingo de cada mes.",v:"Plaza de la Estación",h:"10:00 a 15:00",d:[3],u:"https://www.visitmadrid.es/agenda/mercado-caprichos"},
+    {c:"feria",free:1,out:1,town:"Manzanares El Real",t:"Mercado de artesanía de Manzanares El Real",x:"Puestos de artesanos a los pies de La Pedriza, el primer fin de semana de cada mes.",v:"Centro del pueblo",d:[2,3],u:"https://www.visitmadrid.es/agenda/mercado-artesania-4"},
+    {c:"feria",t:"Mercado del Encanto",x:"Pequeñas marcas creativas, a tiempo para los regalos de Reyes.",v:"La Cristalería, calle de Sandoval, 3",d:[2,3],u:"https://mercadodelencanto.es/eventos/"},
+    {c:"musica",t:"La zarzuela y sus Paladines",x:"Christof Loy dirige la escena y José Miguel Pérez-Sierra, la Orquesta de la Comunidad de Madrid. Con las castañuelas de Lucero Tena.",v:"Teatro de la Zarzuela",h:"18:00",d:[3],u:"https://teatrodelazarzuela.inaem.gob.es/es/temporada/conciertos-2026-2027/la-zarzuela-y-sus-paladines"},
+    {c:"musica",t:"Homenaje a Alfredo Kraus",x:"Yolanda Auyanet, Ismael Jordi y Simón Orfila, con la Orquesta de la Comunidad de Madrid.",v:"Teatro de la Zarzuela",h:"19:30",d:[19],u:"https://teatrodelazarzuela.inaem.gob.es/es/temporada/conciertos-2026-2027/homenaje-a-alfredo-kraus"},
+    {c:"teatro",run:1,open:28,t:"Los gavilanes",x:"La zarzuela de Jacinto Guerrero, con dirección de escena de Mario Gas y musical de Jordi Bernàcer.",v:"Teatro de la Zarzuela",r:"Del 28 de enero al 13 de febrero",h:"En enero, del 28 al 30 a las 19:30 y el 31 a las 18:00",u:"https://teatrodelazarzuela.inaem.gob.es/es/temporada/lirica-2026-2027/los-gavilanes"},
+    {c:"teatro",run:1,open:15,t:"Historia de una escalera",x:"Vuelve el Buero Vallejo del Teatro Español. Martes y miércoles, un 25 % de descuento.",v:"Teatro Español, Sala Principal",r:"Del 15 de enero al 28 de febrero",h:"19:00",p:"6 a 22 €",u:"https://www.teatroespanol.es/historia-de-una-escalera-0"},
+    {c:"teatro",t:"Justices",x:"Idea y dirección de Clément Papachristou.",v:"Teatro María Guerrero, Sala Grande",d:[14,15,16,17],u:"https://dramatico.inaem.gob.es/evento/justices/"},
+    {c:"teatro",run:1,open:20,t:"Club Cariño",x:"Un cabaret de Anto Rodríguez sobre la historia del transformismo y la copla en España.",v:"Teatro María Guerrero, Sala de la Princesa",r:"Del 20 de enero al 28 de febrero, de martes a domingo",h:"18:00",u:"https://dramatico.inaem.gob.es/evento/club-carino/"},
+    {c:"teatro",run:1,open:27,t:"Europa Catacrack",x:"Texto y dirección de Maite Pérez Astorga.",v:"Teatro Valle-Inclán, Sala Francisco Nieva",r:"Del 27 de enero al 28 de febrero",u:"https://dramatico.inaem.gob.es/evento/europa-catacrack-2/"},
+    {c:"teatro",t:"Ramón y Lorca / Lorca y Ramón",x:"Doble conferencia performativa de Marc Caellas sobre Gómez de la Serna y Lorca, pioneros de la performance.",v:"Contemporánea Condeduque, Teatro",h:"19:30",p:"14 €",d:[27],u:"https://www.condeduquemadrid.es/actividades/ramon-y-lorca-lorca-y-ramon"},
+    {c:"evento",t:"Queridísimos seres peludos, plumosos, escamosos",x:"Charla sobre lo que sentimos por los animales de compañía, con Estela de Castro, Jaume Fatjó y Berta García Faet.",v:"Contemporánea Condeduque, Salón de Actos",h:"19:00",p:"2 €",d:[26],u:"https://www.condeduquemadrid.es/actividades/queridisimos-seres-peludos-plumosos-escamosos"},
+    {c:"musica",t:"Cariño",x:"Pop para abrir Inverfest.",v:"La Riviera",h:"21:00",d:[7],u:"https://inverfest.com/conciertos/carino-2027-01-07/",fest:"Inverfest"},
+    {c:"musica",t:"La Cabra Mecánica",x:"La banda de Lichis.",v:"La Riviera",h:"20:00",d:[17],u:"https://inverfest.com/conciertos/la-cabra-mecanica-2027-01-17/",fest:"Inverfest"},
+    {c:"musica",t:"Raimundo Amador",x:"Guitarra flamenca y blues.",v:"Teatro Eslava",h:"20:30",d:[22],u:"https://inverfest.com/conciertos/raimundo-amador-2027-01-22/",fest:"Inverfest"},
+    {c:"musica",t:"Carlos Sadness",x:"Pop luminoso.",v:"Sala But",h:"20:30",d:[22],u:"https://inverfest.com/conciertos/carlos-sadness-2027-01-22/",fest:"Inverfest"},
+    {c:"musica",t:"Blanca Paloma",x:"La cantante de «Eaea».",v:"La Sala",h:"20:30",d:[23],u:"https://inverfest.com/conciertos/blanca-paloma-2027-01-23/",fest:"Inverfest"},
+    {c:"musica",t:"Cine Sinfónico: John Williams vs. Hans Zimmer",x:"Bandas sonoras en el Price.",v:"Teatro Circo Price",h:"19:00",d:[24],u:"https://inverfest.com/conciertos/cine-sinfonico-john-williams-vs-hans-zimmer-2027-01-24/",fest:"Inverfest"},
+    {c:"musica",t:"Sidecars",x:"Rock madrileño.",v:"Movistar Arena",h:"20:30",d:[29],u:"https://inverfest.com/conciertos/sidecars-2027-01-29/",fest:"Inverfest"},
+    {c:"musica",t:"Javier Ruibal",x:"Canción de autor gaditana.",v:"Teatro Albéniz",h:"20:00",d:[30],u:"https://inverfest.com/conciertos/javier-ruibal-2027-01-30/",fest:"Inverfest"},
+    {c:"musica",t:"Califato ¾",x:"Folclore andaluz y electrónica.",v:"La Riviera",h:"21:00",d:[30],u:"https://inverfest.com/conciertos/califato-%c2%be-2027-01-30/",fest:"Inverfest"},
+    {c:"musica",t:"Amancio Prada",x:"El trovador leonés.",v:"Teatro Albéniz",h:"19:00",d:[31],u:"https://inverfest.com/conciertos/amancio-prada-2027-01-31/",fest:"Inverfest"},
+    {c:"musica",t:"Natalia Lacunza",x:"Pop de autora.",v:"La Riviera",h:"20:00",d:[31],u:"https://inverfest.com/conciertos/natalia-lacunza-2027-01-31/",fest:"Inverfest"}
+  ];
+
+  var PICKS = [
+    {day:"7 y 10",mon:"ene",t:"Fedora, con Sonya Yoncheva",x:"Sonya Yoncheva se pone en la piel de la princesa rusa de Giordano, en versión de concierto y con Daniel Oren a la batuta. Solo hay dos funciones.",m:"Teatro Real",u:"https://www.teatroreal.es/en/show/fedora"},
+    {day:"5",mon:"ene",t:"Cabalgata de Reyes",x:"Los Reyes Magos bajan por la Castellana hasta Cibeles, con lengua de signos, audiodescripción y bucle magnético. Gratis.",m:"Castellana y Recoletos · 18:00",u:NV+"cabalgata-de-reyes"},
+    {day:"12–24",mon:"ene",t:"Rafael de León, el otro del 27",x:"Pedro Casablanc y Juan Valderrama devuelven a escena al poeta de la copla en un estreno absoluto.",m:"Teatros del Canal · desde 9 €",u:TC+"juan-valderrama-santiago-sanchez-victor-lucas"},
+    {day:"21–23",mon:"ene",t:"Mirage, de Damien Jalet",x:"Estreno mundial de Damien Jalet con el Ballet de Ginebra, escenografía de Kohei Nawa y música de Thomas Bangalter.",m:"Centro Danza Matadero · 20:00",u:"https://www.mataderomadrid.org/programacion/damien-jalet-kohei-nawa-ballet-del-gran-teatro-de-ginebra"},
+    {day:"1–31",mon:"ene",t:"Chema Madoz",x:"Casi cien fotografías del poeta de los objetos, muchas inéditas. Gratis.",m:"Sala Canal de Isabel II",u:"https://www.madridcitytourism.com/agenda/manual-distraido-chema-madoz-sala-canal-isabel-ii-comunidad-madrid"}
+  ];
+
+  /* ---------- Estado y utilidades ---------- */
+  var YEAR = 2027, MONTH = 0, MON = "enero", NDAYS = 31, FIRST = 1; // MONTH: 0 = enero
+  var ST = {t:"all", free:false, town:false, q:"", mine:false, sel:FIRST, open:{}};
+  var KEY = "madeja-" + YEAR + "-" + (MONTH+1) + "-mis";
+  var CN = {teatro:"Teatro y danza",musica:"Música",expo:"Exposiciones",feria:"Ferias y mercados",evento:"Festivales, rutas y eventos"};
+  var DOW = ["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+  var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z"/></svg>';
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function dowOf(d){ return (new Date(YEAR, MONTH, d).getDay()+6)%7; }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+  function slug(s){ return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+
+  E.forEach(function(e){ e.id = slug(e.t)+"-"+(e.d?e.d[0]:(e.open||"r")); e.hay = norm([e.t,e.x,e.v,e.town,e.fest,CN[e.c]].join(" ")); });
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)||"{}") || {}; } catch(err) { saved = {}; }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(err) {} }
+
+  function pass(e, ignoreFree){
+    if(ST.t!=="all" && e.c!==ST.t) return false;
+    if(ST.free && !ignoreFree && !e.free) return false;
+    if(ST.town && !e.town) return false;
+    if(ST.q){ var words = norm(ST.q).split(/\s+/).filter(Boolean); for(var i=0;i<words.length;i++){ if(e.hay.indexOf(words[i])<0) return false; } }
+    return true;
+  }
+  function whenText(e){
+    if(e.r) return e.r;
+    if(!e.d) return "";
+    if(e.d.length===1) return e.d[0]+" de "+MON;
+    var last = e.d[e.d.length-1], seq = (last-e.d[0]===e.d.length-1);
+    if(seq && e.d.length>2) return "Del "+e.d[0]+" al "+last+" de "+MON;
+    return e.d.slice(0,-1).join(", ")+" y "+last+" de "+MON;
+  }
+  function sortKey(e){ return e.d ? e.d[0] : (e.open ? e.open-0.5 : 0); }
+
+  /* Ficha compacta: título, hora, lugar y precio; al tocarla se despliega */
+  function item(e, opts){
+    opts = opts||{};
+    var m = [];
+    if(opts.date || e.run) m.push(whenText(e));
+    if(e.h && !e.run) m.push(e.h);
+    m.push(e.town ? e.v+" ("+e.town+")" : e.v);
+    if(e.p) m.push(e.p);
+    var tags = (e.free?'<span class="tag">Gratis</span>':'')+(e.town?'<span class="tag town">'+esc(e.town)+'</span>':'');
+    var extra = [];
+    if(e.h && e.run) extra.push(e.h);
+    if(e.fest) extra.push(e.fest);
+    var on = !!saved[e.id];
+    return '<li class="it" data-id="'+e.id+'"><span class="dot d-'+e.c+'"></span>'+
+      '<div class="body"><button class="head" type="button" aria-expanded="false"><span class="t">'+esc(e.t)+tags+'</span><span class="m">'+esc(m.join(" · "))+'</span></button>'+
+      '<div class="more" hidden>'+(e.x?'<p class="x">'+esc(e.x)+'</p>':'')+(extra.length?'<p class="m">'+esc(extra.join(" · "))+'</p>':'')+
+      '<a class="go" href="'+esc(e.u)+'" target="_blank" rel="noopener">Más información y entradas</a></div></div>'+
+      '<button class="star" type="button" aria-pressed="'+on+'" aria-label="'+(on?"Quitar de":"Guardar en")+' Mis planes">'+STAR+'</button></li>';
+  }
+  function list(arr, opts){ return '<ul class="ev">'+arr.map(function(e){return item(e,opts);}).join("")+'</ul>'; }
+
+  /* ---------- Imprescindibles ---------- */
+  function renderPicks(){
+    document.getElementById("picks").innerHTML = PICKS.map(function(p){
+      return '<li class="pick"><span class="when"><b>'+esc(p.day)+'</b>'+esc(p.mon)+'</span><div><h3><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.t)+'</a></h3><p>'+esc(p.x)+'</p><p class="meta">'+esc(p.m)+'</p></div></li>';
+    }).join("");
+  }
+
+  /* ---------- Hoy y este finde ---------- */
+  function dayEvents(d){ return E.filter(function(e){ return e.d && e.d.indexOf(d)>-1 && pass(e); }); }
+  function dayOpens(d){ return E.filter(function(e){ return e.run && e.open===d && pass(e); }); }
+  function today(){ var n=new Date(); if(n.getFullYear()!==YEAR || n.getMonth()!==MONTH) return n<new Date(YEAR,MONTH,1)?0:99; return n.getDate(); }
+
+  function renderHoy(){
+    var t = today(), sec = document.getElementById("hoy");
+    if(t>NDAYS){ sec.hidden = true; return; }
+    sec.hidden = false;
+    var days = [], start = Math.max(t, FIRST), label = "Para ahora mismo", title = "Hoy y este finde";
+    if(t<FIRST){ label = t===0 ? "Para empezar el mes" : "Mañana empieza la agenda"; title = "El primer fin de semana"; }
+    var d0 = start;
+    if(t>=FIRST) days.push(t);
+    // próximo sábado y domingo (o el resto del fin de semana si hoy ya lo es)
+    for(var d=d0; d<=NDAYS && d<d0+7; d++){ var w=dowOf(d); if((w===5||w===6) && days.indexOf(d)<0) days.push(d); if(w===6) break; }
+    if(t<FIRST && days.length===0) days.push(FIRST);
+    document.getElementById("hoyLabel").textContent = label;
+    document.getElementById("hoyTitle").textContent = title;
+    var h = "";
+    days.forEach(function(d){
+      var evs = dayEvents(d), op = dayOpens(d);
+      var name = (d===t ? "Hoy, " : "")+DOW[dowOf(d)]+" "+d;
+      h += '<h3 class="dayhead">'+cap(name)+'<span>'+(evs.length+op.length)+' planes</span></h3>';
+      if(!evs.length && !op.length) h += '<p class="emptymsg">Nada con fecha'+(ST.free||ST.t!=="all"||ST.town||ST.q?" con estos filtros":"")+'. Lo que está en cartel sigue abierto.</p>';
+      if(evs.length){
+        var LIM = 6;
+        if(evs.length > LIM && !ST.open[d]){
+          h += list(evs.slice(0,LIM)) + '<button type="button" class="showall" data-day="'+d+'">Ver los '+evs.length+' planes del '+DOW[dowOf(d)]+'</button>';
+        } else h += list(evs);
+      }
+      if(op.length) h += '<p class="sublabel">Empieza este día</p>'+list(op);
+    });
+    document.getElementById("hoyBody").innerHTML = h;
+  }
+
+  /* ---------- Calendario ---------- */
+  function renderCal(){
+    var t = today();
+    var h = ["L","M","X","J","V","S","D"].map(function(x){return '<div class="dow" aria-hidden="true">'+x+'</div>';}).join("");
+    for(var i=0;i<dowOf(1);i++) h+='<div class="day empty" aria-hidden="true"></div>';
+    for(var d=1; d<=NDAYS; d++){
+      var past = d<FIRST || (t>=1 && t<=NDAYS && d<t), w = dowOf(d)>=5;
+      var evs = past?[]:dayEvents(d).concat(dayOpens(d));
+      var cats = {}, free=false;
+      evs.forEach(function(e){ cats[e.c]=(cats[e.c]||0)+1; if(e.free) free=true; });
+      var dots = "";
+      ["teatro","musica","expo","evento","feria"].forEach(function(c){ var n=Math.min(cats[c]||0,3); for(var k=0;k<n;k++) dots+='<span class="dot d-'+c+'"></span>'; });
+      if(free) dots+='<span class="dot d-free"></span>';
+      var label = d+" de "+MON+", "+DOW[dowOf(d)]+(past?", ya pasado":", "+evs.length+" planes");
+      h+='<button type="button" class="day'+(past?" past":"")+(w?" wknd":"")+(d===t?" today":"")+'" data-d="'+d+'" aria-pressed="'+(d===ST.sel)+'" aria-label="'+label+'"'+(past?' disabled':'')+'><span class="n">'+d+'</span><span class="dots">'+dots+'</span></button>';
+    }
+    document.getElementById("cal").innerHTML = h;
+  }
+  function renderDay(){
+    var evs = dayEvents(ST.sel), opens = dayOpens(ST.sel);
+    var h = '<h3>'+cap(DOW[dowOf(ST.sel)])+' '+ST.sel+' de '+MON+'</h3>';
+    if(!evs.length && !opens.length) h += '<p class="emptymsg">Ningún plan con fecha este día'+(ST.free||ST.t!=="all"||ST.town||ST.q?" con estos filtros":"")+'. Echa un vistazo a lo que está en cartel.</p>';
+    if(evs.length) h += list(evs);
+    if(opens.length) h += '<p class="sublabel">Empieza hoy</p>'+list(opens);
+    document.getElementById("dayview").innerHTML = h;
+  }
+
+  /* ---------- En cartel y gratis ---------- */
+  function renderRuns(){
+    var by = function(a,b){ return sortKey(a)-sortKey(b); };
+    var h="", r="", d="";
+    ["teatro","expo","feria","evento"].forEach(function(c){
+      var l = E.filter(function(e){ return e.run && e.c===c && pass(e); });
+      if(!l.length) return;
+      r += '<div class="group"><h3><span class="dot d-'+c+'"></span>'+CN[c]+'<span class="n">'+l.length+'</span></h3>'+list(l)+'</div>';
+    });
+    ["teatro","musica","expo","evento","feria"].forEach(function(c){
+      var l = E.filter(function(e){ return !e.run && e.d && e.c===c && pass(e); }).sort(by);
+      if(!l.length) return;
+      var LIM = 8, key = "g-"+c, cut = l.length > LIM && !ST.open[key];
+      d += '<div class="group"><h3><span class="dot d-'+c+'"></span>'+CN[c]+'<span class="n">'+l.length+'</span></h3>'+list(cut ? l.slice(0,LIM) : l, {date:1})+
+        (cut ? '<button type="button" class="showall" data-group="'+key+'">Ver los '+l.length+'</button>' : '')+'</div>';
+    });
+    if(r) h += '<h3 class="freehead">Todo el mes o varias semanas</h3>'+r;
+    if(d) h += '<h3 class="freehead">Con fecha, día a día</h3>'+d;
+    document.getElementById("runs").innerHTML = h || '<p class="emptymsg">Nada con estos filtros. Prueba a quitar alguno.</p>';
+  }
+  function renderFree(){
+    var by = function(a,b){ return sortKey(a)-sortKey(b); };
+    var out = E.filter(function(e){ return e.free && e.out && pass(e,true); }).sort(by);
+    var rest = E.filter(function(e){ return e.free && !e.out && pass(e,true); }).sort(by);
+    document.getElementById("freeout").outerHTML = '<ul class="ev" id="freeout">'+(out.map(function(e){return item(e,{date:1});}).join("") || '<li class="emptymsg">Nada con estos filtros.</li>')+'</ul>';
+    document.getElementById("freegrid").outerHTML = '<ul class="ev" id="freegrid">'+(rest.map(function(e){return item(e,{date:1});}).join("") || '<li class="emptymsg">Nada con estos filtros.</li>')+'</ul>';
+  }
+
+  /* ---------- Resultados de búsqueda y Mis planes ---------- */
+  function renderResults(){
+    var box = document.getElementById("results");
+    var n = Object.keys(saved).length;
+    document.getElementById("mineCount").textContent = n;
+    if(ST.mine){
+      var mine = E.filter(function(e){ return saved[e.id]; }).sort(function(a,b){ return sortKey(a)-sortKey(b); });
+      box.hidden = false;
+      box.innerHTML = '<div class="rhead"><b>Mis planes</b><button type="button" class="close" data-close="mine">Cerrar</button></div>'+
+        (mine.length ? list(mine,{date:1}) : '<p class="emptymsg">Todavía no has guardado nada. Toca la estrella de cualquier plan para tenerlo aquí, ordenado por fecha.</p>');
+      return;
+    }
+    if(ST.q){
+      var res = E.filter(function(e){ return pass(e); }).sort(function(a,b){ return sortKey(a)-sortKey(b); });
+      box.hidden = false;
+      box.innerHTML = '<div class="rhead"><b>'+res.length+' '+(res.length===1?"plan":"planes")+' con «'+esc(ST.q)+'»</b><button type="button" class="close" data-close="q">Borrar</button></div>'+
+        (res.length ? list(res,{date:1}) : '<p class="emptymsg">No hay coincidencias. Prueba con otra palabra o quita algún filtro.</p>');
+      return;
+    }
+    box.hidden = true; box.innerHTML = "";
+  }
+
+  function all(){ renderResults(); renderHoy(); renderCal(); renderDay(); renderRuns(); renderFree(); }
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener("click", function(ev){
+    var head = ev.target.closest(".head");
+    if(head){ var more = head.parentNode.querySelector(".more"); var open = head.getAttribute("aria-expanded")==="true"; head.setAttribute("aria-expanded", String(!open)); more.hidden = open; return; }
+    var star = ev.target.closest(".star");
+    if(star){
+      var id = star.closest(".it").getAttribute("data-id");
+      if(saved[id]) delete saved[id]; else saved[id] = 1;
+      persist();
+      document.querySelectorAll('.it[data-id="'+id+'"] .star').forEach(function(b){ var on=!!saved[id]; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label",(on?"Quitar de":"Guardar en")+" Mis planes"); });
+      document.getElementById("mineCount").textContent = Object.keys(saved).length;
+      if(ST.mine) renderResults();
+      return;
+    }
+    var day = ev.target.closest(".day[data-d]");
+    if(day && !day.disabled){
+      ST.sel = +day.getAttribute("data-d"); renderCal(); renderDay();
+      var dv = document.getElementById("dayview"), r = dv.getBoundingClientRect();
+      if(r.top > window.innerHeight*0.75){ window.scrollBy({top: r.top - window.innerHeight*0.45, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
+      return;
+    }
+    var chip = ev.target.closest(".chip");
+    if(chip){
+      if(chip.hasAttribute("data-t")){
+        ST.t = chip.getAttribute("data-t");
+        document.querySelectorAll(".chip[data-t]").forEach(function(c){ c.setAttribute("aria-pressed", String(c===chip)); });
+      } else {
+        var g = chip.getAttribute("data-g"); ST[g] = !ST[g]; chip.setAttribute("aria-pressed", String(ST[g]));
+      }
+      all(); return;
+    }
+    var mb = ev.target.closest("#mineBtn");
+    if(mb){ ST.mine = !ST.mine; mb.setAttribute("aria-pressed", String(ST.mine)); renderResults(); return; }
+    var sa = ev.target.closest(".showall");
+    if(sa){ if(sa.hasAttribute("data-group")){ ST.open[sa.getAttribute("data-group")] = 1; renderRuns(); } else { ST.open[+sa.getAttribute("data-day")] = 1; renderHoy(); } return; }
+    var cl = ev.target.closest(".close");
+    if(cl){
+      if(cl.getAttribute("data-close")==="mine"){ ST.mine=false; document.getElementById("mineBtn").setAttribute("aria-pressed","false"); renderResults(); }
+      else { ST.q=""; document.getElementById("q").value=""; all(); }
+    }
+  });
+  var qt;
+  document.getElementById("q").addEventListener("input", function(ev){
+    clearTimeout(qt); var v = ev.target.value.trim();
+    qt = setTimeout(function(){ ST.q = v; if(v){ ST.mine=false; document.getElementById("mineBtn").setAttribute("aria-pressed","false"); } all(); }, 160);
+  });
+
+  var t0 = today();
+  if(t0>=FIRST && t0<=NDAYS) ST.sel = t0;
+  renderPicks(); all();
+})();
+</script>
+
+<script>
+/* Atrás: el enlace «← Quiosco» vuelve a la página anterior si venimos del Quiosco */
+(function(){
+  function fromHere(){ try { return !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e){ return false; } }
+  document.addEventListener("click", function(ev){
+    var q = ev.target.closest && ev.target.closest("a.toquiosco");
+    if(q && fromHere() && history.length > 1){ ev.preventDefault(); history.back(); }
+  });
+})();
+</script>
+
+<script>/*app-sw*/if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body></html>

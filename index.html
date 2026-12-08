@@ -1,0 +1,186 @@
+<!doctype html><html><head><!--app--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F2F3F0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171B" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hilo"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Quiosco de Hilo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: el quiosco de la familia Hilo. Portadilla, «En el quiosco» con las dos publicaciones vivas, y la hemeroteca cosida por el hilo rojo */
+:root{
+  --paper:#F2F3F0; --ink:#1B1D22; --muted:#5D6068; --thread:#C4213A; --rule:#D6D8D2; --panel:#E6E8E2;
+  --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --paper:#15171B; --ink:#E9EAE6; --muted:#9A9DA5; --thread:#FF5A6E; --rule:#2C2F35; --panel:#1E2126; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --paper:#15171B; --ink:#E9EAE6; --muted:#9A9DA5; --thread:#FF5A6E; --rule:#2C2F35; --panel:#1E2126; color-scheme:dark; }
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 56px}
+.wrap{max-width:720px;margin:0 auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--thread);outline-offset:3px;border-radius:6px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+
+.top{padding-block:40px 24px;display:grid;gap:10px;border-bottom:1px solid var(--rule)}
+.logo{font-family:var(--f-display);font-weight:400;font-size:clamp(64px,17vw,112px);line-height:.88;letter-spacing:-.02em;margin:0}
+.logo .knot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--thread);margin-left:.04em;vertical-align:.05em}
+.top p.sub{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,5vw,28px);line-height:1.2;max-width:28ch}
+
+.issue{position:relative;padding-left:28px}
+.issue::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--thread);border-radius:2px}
+section{position:relative;padding-block:32px 4px}
+section::before{content:"";position:absolute;left:-28px;top:38px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--thread);box-sizing:border-box}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6.5vw,38px);line-height:1.05;margin:4px 0 16px}
+
+/* En el quiosco: dos portadas */
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){ .now{grid-template-columns:1fr} }
+.cover{display:grid;gap:10px;align-content:start;padding:20px 18px 18px;border-radius:10px;text-decoration:none;min-width:0;transition:transform .15s}
+.cover:hover{transform:translateY(-2px)}
+.cover.hilo{background:var(--ink);color:var(--paper)}
+.cover.madeja{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.cover .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;display:flex;justify-content:space-between;gap:8px}
+.cover .name{font-family:var(--f-display);font-size:clamp(46px,11vw,60px);line-height:.9;letter-spacing:-.01em}
+.cover .name .knot{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--thread);margin-left:.03em;vertical-align:.05em}
+.cover .what{font-family:var(--f-display);font-style:italic;font-size:21px;line-height:1.2}
+.cover .desc{font-size:15px;line-height:1.45;opacity:.85}
+.cover .cta{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px;color:var(--thread)}
+.cover.hilo .cta{color:#FF8796}
+.cover.placeholder{background:transparent;border:1.5px dashed var(--rule);color:var(--muted)}
+
+/* Hemeroteca */
+.tabs{display:flex;gap:8px;margin:0 0 6px}
+.tab{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--rule)}
+.list li:first-child{border-top:none}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none}
+.row .n{font-family:var(--f-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.row .n small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.row .t{font-family:var(--f-display);font-size:21px;line-height:1.15;display:block}
+.row .d{display:block;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.4}
+.row .go{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.row:hover .t{color:var(--thread)}
+.state{color:var(--muted);font-style:italic;margin:8px 0}
+
+.how{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);display:grid;gap:8px;color:var(--muted);font-size:15px}
+.how p{margin:0;max-width:62ch}
+@media (max-width:420px){ .issue{padding-left:22px} section::before{left:-22px} .issue::before{left:4px} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="label">Hilo y Madeja</p>
+    <h1 class="logo">Quiosco<span class="knot" aria-hidden="true"></span></h1>
+    <p class="sub">Todo lo que se ha tejido, en un solo sitio.</p>
+  </header>
+
+  <main class="issue">
+    <section id="ahora">
+      <p class="label">Esta semana</p>
+      <h2>En el quiosco</h2>
+      <div class="now" id="now">
+        <div class="cover placeholder"><span class="k"><span>Hilo</span></span><span class="what">Cargando el último número…</span></div>
+        <div class="cover placeholder"><span class="k"><span>Madeja</span></span><span class="what">Cargando la agenda del mes…</span></div>
+      </div>
+    </section>
+
+    <section id="hemeroteca">
+      <p class="label">Todos los números</p>
+      <h2>Hemeroteca</h2>
+      <div class="tabs" role="tablist" aria-label="Publicación">
+        <button class="tab" type="button" role="tab" data-k="hilo" aria-selected="true">Hilo</button>
+        <button class="tab" type="button" role="tab" data-k="madeja" aria-selected="false">Madeja</button>
+      </div>
+      <ul class="list" id="list"><li class="state">Cargando la hemeroteca…</li></ul>
+    </section>
+  </main>
+
+  <footer class="how">
+    <p class="label">Cómo funciona</p>
+    <p>Hilo sale cada lunes a primera hora. La Madeja de cada mes sale el último lunes del mes anterior, con tiempo para comprar entradas, y se actualiza todos los lunes con planes nuevos. Este quiosco se pone al día solo cada vez que se publica algo.</p>
+    <p>Para tenerlo como una app: en el móvil, abre el menú del navegador y elige «Añadir a pantalla de inicio». Los números que ya has abierto se pueden leer sin conexión.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var items = [], tab = "hilo";
+  try { var t = localStorage.getItem("quiosco-tab"); if(t==="hilo"||t==="madeja") tab = t; } catch(e) {}
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function fecha(iso){ if(!iso) return ""; var p = String(iso).split("-"); if(p.length<3) return iso; return (+p[2])+" de "+MESES[+p[1]-1]+" de "+p[0]; }
+  function lk(x){ return 'href="'+esc((x||{}).path||"#")+'"'; }
+  function byDate(a,b){ return String(b.fecha||"").localeCompare(String(a.fecha||"")) || (b.num||0)-(a.num||0); }
+
+  function renderNow(){
+    var hilo = items.filter(function(x){return x.tipo==="hilo";}).sort(byDate)[0];
+    var mad = items.filter(function(x){return x.tipo==="madeja";}).sort(byDate);
+    // la Madeja "viva" es la más reciente cuyo mes ya ha empezado, o la más reciente si no hay ninguna
+    var now = new Date(), ym = now.getFullYear()*100 + now.getMonth()+1;
+    var cur = mad.filter(function(x){ return (x.mes||0) <= ym; })[0] || mad[0];
+    var next = mad.filter(function(x){ return (x.mes||0) > ym; })[0];
+    var h = "";
+    if(hilo){
+      h += '<a class="cover hilo" '+lk(hilo)+'><span class="k"><span>Revista semanal</span><span>Nº '+esc(hilo.num)+'</span></span>'+
+        '<span class="name">Hilo<span class="knot"></span></span><span class="what">'+esc(fecha(hilo.fecha))+'</span>'+
+        (hilo.resumen?'<span class="desc">'+esc(hilo.resumen)+'</span>':'')+'<span class="cta">Leer el número</span></a>';
+    } else h += '<div class="cover placeholder"><span class="k"><span>Hilo</span></span><span class="what">Aún no hay números.</span></div>';
+    if(cur){
+      h += '<a class="cover madeja" '+lk(cur)+'><span class="k"><span>Agenda de Madrid</span><span>'+esc(cur.titulo||"")+'</span></span>'+
+        '<span class="name">Madeja<span class="knot"></span></span><span class="what">'+esc(cur.periodo||"")+'</span>'+
+        (cur.resumen?'<span class="desc">'+esc(cur.resumen)+'</span>':'')+
+        (cur.actualizada?'<span class="desc">Actualizada el '+esc(fecha(cur.actualizada))+'</span>':'')+'<span class="cta">Ver la agenda</span></a>';
+    } else h += '<div class="cover placeholder"><span class="k"><span>Madeja</span></span><span class="what">Aún no hay agenda.</span></div>';
+    if(next){
+      h += '<a class="cover madeja" '+lk(next)+'><span class="k"><span>Ya disponible</span><span>Próximo mes</span></span>'+
+        '<span class="name">Madeja<span class="knot"></span></span><span class="what">'+esc(next.periodo||next.titulo||"")+'</span><span class="desc">Para comprar entradas con tiempo.</span><span class="cta">Ver la agenda</span></a>';
+    }
+    document.getElementById("now").innerHTML = h;
+  }
+
+  function renderList(){
+    document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", String(b.getAttribute("data-k")===tab)); });
+    var l = items.filter(function(x){ return x.tipo===tab; }).sort(byDate);
+    var el = document.getElementById("list");
+    if(!l.length){ el.innerHTML = '<li class="state">Todavía no hay números aquí.</li>'; return; }
+    el.innerHTML = l.map(function(x){
+      var left = x.tipo==="hilo" ? esc(x.num)+'<small>Nº</small>' : esc((x.titulo||"").split(" ")[1]||"").slice(0,3)+'<small>'+esc(String(x.mes||"").slice(0,4))+'</small>';
+      var title = x.tipo==="hilo" ? "Hilo Nº "+x.num : (x.titulo||"Madeja");
+      var d = x.tipo==="hilo" ? fecha(x.fecha)+(x.resumen?" · "+x.resumen:"") : (x.periodo||"")+(x.actualizada?" · actualizada el "+fecha(x.actualizada):"");
+      return '<li><a class="row" '+lk(x)+'><span class="n">'+left+'</span><span><span class="t">'+esc(title)+'</span><span class="d">'+esc(d)+'</span></span><span class="go" aria-hidden="true">→</span></a></li>';
+    }).join("");
+  }
+
+  document.querySelector(".tabs").addEventListener("click", function(ev){
+    var b = ev.target.closest(".tab"); if(!b) return;
+    tab = b.getAttribute("data-k");
+    try { localStorage.setItem("quiosco-tab", tab); } catch(e) {}
+    renderList();
+  });
+
+  function fail(msg){
+    document.getElementById("now").innerHTML = '<div class="cover placeholder"><span class="what">'+esc(msg)+'</span></div>';
+    document.getElementById("list").innerHTML = '<li class="state">'+esc(msg)+'</li>';
+  }
+
+  function guardarSinConexion(){
+    try {
+      if(navigator.serviceWorker && navigator.serviceWorker.controller)
+        navigator.serviceWorker.controller.postMessage({tipo:"guardar", paths: items.map(function(x){ return x.path; }).filter(Boolean)});
+    } catch(e) {}
+  }
+  renderList();
+  fetch("numeros.json", {cache: "no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    items = (j.numeros || []).filter(function(x){ return /^[a-z0-9-]+\.html$/.test(x.path||""); });
+    renderNow(); renderList(); guardarSinConexion();
+  }).catch(function(){ fail("No se ha podido cargar el quiosco. Comprueba la conexión y vuelve a abrirlo."); });
+})();
+</script>
+
+<script>/*app-sw*/if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body></html>

@@ -1,0 +1,91 @@
+{
+  "numeros": [
+    {
+      "id": "hilo-1",
+      "tipo": "hilo",
+      "path": "hilo-1.html",
+      "num": 1,
+      "titulo": "Hilo Nº 1",
+      "fecha": "2026-11-05",
+      "resumen": "Camus, Winnicott, la caza de brujas, los escalofríos musicales, Byung-Chul Han, el nacimiento del hip-hop, Tanizaki y la economía de la atención."
+    },
+    {
+      "id": "hilo-2",
+      "tipo": "hilo",
+      "path": "hilo-2.html",
+      "num": 2,
+      "titulo": "Hilo Nº 2",
+      "fecha": "2026-11-09",
+      "resumen": "Séneca, la necesidad de aprobación, Berger y Mulvey, por qué el tiempo se acelera, Debord, el riot grrrl, la silla Thonet, el derecho al olvido…"
+    },
+    {
+      "id": "hilo-3",
+      "tipo": "hilo",
+      "path": "hilo-3.html",
+      "num": 3,
+      "titulo": "Hilo Nº 3",
+      "fecha": "2026-11-16",
+      "resumen": "Epicuro, la soledad elegida, Beauvoir, los hábitos, Bauman, el Auto-Tune y el trap, el teclado QWERTY, la IA y la creatividad"
+    },
+    {
+      "id": "hilo-4",
+      "tipo": "hilo",
+      "path": "hilo-4.html",
+      "num": 4,
+      "titulo": "Hilo Nº 4",
+      "fecha": "2026-11-23",
+      "resumen": "La autenticidad, Jung y los tipos de personalidad, Naomi Wolf y la presión estética, la nostalgia, Veblen, Hebdige y el punk, Dieter Rams, Keynes y el futuro del trabajo"
+    },
+    {
+      "id": "hilo-5",
+      "tipo": "hilo",
+      "path": "hilo-5.html",
+      "num": 5,
+      "titulo": "Hilo Nº 5",
+      "fecha": "2026-11-30",
+      "resumen": "Cioran, el síndrome del impostor, Hochschild y el trabajo emocional, el cerebro predictivo, el precariado, el techno de Detroit, los espacios que calman, ELIZA…"
+    },
+    {
+      "id": "hilo-6",
+      "tipo": "hilo",
+      "path": "hilo-6.html",
+      "num": 6,
+      "titulo": "Hilo Nº 6",
+      "fecha": "2026-12-07",
+      "resumen": "Diógenes, los límites de conocerse, Iris Marion Young, la ilusión de la mano de goma, Putnam y la soledad, King Tubby y el dub, el cártel de las bombillas, la mente extendida…"
+    },
+    {
+      "id": "madeja-2026-11",
+      "tipo": "madeja",
+      "path": "madeja-2026-11.html",
+      "mes": 202611,
+      "titulo": "Madeja Noviembre 2026",
+      "fecha": "2026-11-06",
+      "periodo": "Del 7 al 30 de noviembre",
+      "actualizada": "2026-11-30",
+      "resumen": "Festival de Otoño, JazzMadrid, Las bodas de Fígaro, el encendido de las luces y más de 40 planes gratis."
+    },
+    {
+      "id": "madeja-2026-12",
+      "tipo": "madeja",
+      "path": "madeja-2026-12.html",
+      "mes": 202612,
+      "titulo": "Madeja Diciembre 2026",
+      "fecha": "2026-11-30",
+      "periodo": "Del 1 al 31 de diciembre",
+      "actualizada": "2026-12-07",
+      "resumen": "Simon Boccanegra en el Teatro Real, Grandes del Góspel, la Feria de Artesanía de Recoletos, auroras boreales en Condeduque y 71 planes gratis."
+    },
+    {
+      "id": "madeja-2027-01",
+      "tipo": "madeja",
+      "path": "madeja-2027-01.html",
+      "mes": 202701,
+      "titulo": "Madeja Enero 2027",
+      "fecha": "2026-12-02",
+      "periodo": "Del 1 al 31 de enero",
+      "actualizada": "2026-12-07",
+      "resumen": "Fedora con Sonya Yoncheva, el estreno de «El otro del 27», Mirage en Matadero, la Cabalgata de Reyes y 49 planes gratis (se irán sumando más)."
+    }
+  ]
+}
